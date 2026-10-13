@@ -19,6 +19,22 @@ void flush (void)
     while ((ch = getchar()) != EOF && ch != '\n');
 }
 
+int read_only_one_int (int *value)
+{
+    if (scanf("%d", value) != 1)
+    {
+        flush();
+        return 0;
+    }
+    int checker;
+    while ((checker = getchar()) == ' ' || checker == '\t');
+    if (checker == '\n') return 1;
+    if (checker != EOF) 
+    {
+        flush();
+    }
+    return -1;
+}
 int main()
 {
     
@@ -29,8 +45,7 @@ int main()
         int prime_number_number; //Номер простого числа (для первого режима работы)
         int counter = 0; //Счётчик простых чисел
         int number; //Число, введённое пользователем (для второго режима работы)
-        int pottentially_prime_number;
-        
+        int status; // Переменная, необходимая для проверки корректности ввода (что было введено только одно число)
         //int scanf_result; Как много значений сохраняет в себя scanf
         printf("Эта программа умеет делать всякое с простыми числами.\n");
         printf("Введите число от 1 до 3 для выбора режимы работы, где:\n");
@@ -38,7 +53,8 @@ int main()
             "номер которого введён пользователем;\n");
         printf("2 - вывод всех простых чисел до числа, введённого пользователем;\n");
         printf("3 - проверка, является ли введённое пользователем число простым.\n");
-        if (scanf("%d", &working_mode) == 1)
+        status = read_only_one_int(&working_mode);
+        if (status == 1)
         {
             switch(working_mode)
             {
@@ -47,8 +63,8 @@ int main()
                     printf("Вы выбрали первый режим работы.\n");
                     printf("Введите номер простого числа, простые числа "
                     "до которого нужно вывести.\n");
-                    int scan1 = scanf("%d", &prime_number_number);
-                    if (scan1 == 1 && prime_number_number>MIN_NUMBER_NUMBER )
+                    status = read_only_one_int(&prime_number_number);
+                    if (status == 1 && prime_number_number>MIN_NUMBER_NUMBER )
                     {
                         int i = 2;
                         printf("Номер введённого простого числа: %d\n", prime_number_number);
@@ -61,11 +77,17 @@ int main()
                             i++;
                         }
                     }
-                    else if (scan1 == 1 && prime_number_number<=MIN_NUMBER_NUMBER)
+                    else if (status == 1 && prime_number_number<=MIN_NUMBER_NUMBER)
                     {
                         printf("Простых чисел до числа с введёным номером не существует. "
                         "Нумерация простых чисел начинается с 1, "
                         "поэтому введите число большее 1.\n");
+                        printf("Попробуйте ещё раз\n");
+                    }
+                    else if (status == -1)
+                    {
+                        printf("Ваш ввод некорректен, "
+                        "так как вы ввели не одно число.\n");
                         printf("Попробуйте ещё раз\n");
                     }
                     else
@@ -73,7 +95,6 @@ int main()
                         printf("Введённое номер простого числа некорректен. "
                         "Введённый номер должен быть натуральным числом\n");
                         printf("Попробуйте ещё раз\n");
-                        flush();
                     }
                     break;
                 }
@@ -82,8 +103,8 @@ int main()
                     printf("Вы выбрали второй режим работы.\n");
                     printf("Введите число, простые числа до которого "
                     "нужно вывести.\n");
-                    int scan2 = scanf("%d", &number);
-                    if (scan2 == 1 && number>MIN_NUMBER)
+                    status = read_only_one_int(&number);
+                    if (status == 1 && number>MIN_NUMBER)
                     {
                         printf("Введённое вами число: %d\n", number);
                         printf("Простые числа до него:\n");
@@ -95,11 +116,17 @@ int main()
                             }
                         }
                     }
-                    else if(scan2 == 1 && number<=MIN_NUMBER)
+                    else if(status == 1 && number<=MIN_NUMBER)
                     {
                         printf("Введённое вами число: %d\n", number);
                         printf("До введённого вами числа нет простых чисел. "
                         "Учтите, что введённое число должно быть натуральным и большим чем 2.\n");
+                        printf("Попробуйте ещё раз\n");
+                    }
+                    else if (status == -1)
+                    {
+                        printf("Ваш ввод некорректен, "
+                        "так как вы ввели не одно число.\n");
                         printf("Попробуйте ещё раз\n");
                     }
                     else
@@ -107,7 +134,6 @@ int main()
                         printf("Введённое вами число некорректно. "
                         "Учтите, что введённое число должно быть натуральным и большим чем 2.\n");
                         printf("Попробуйте ещё раз\n");
-                        flush();
                     }
                     break;
                 }
@@ -115,8 +141,8 @@ int main()
                 {
                     printf("Вы выбрали третий режим работы.\n");
                     printf("Введите число, а программа проверит, простое ли оно.\n");
-                    int scan3 = scanf("%d", &number);
-                    if (scan3 == 1 && number > MIN_PRIME_NUMBER)
+                    status = read_only_one_int(&number);
+                    if (status == 1 && number > MIN_PRIME_NUMBER)
                     {
                         if (is_prime(number)==1)
                         {
@@ -127,18 +153,23 @@ int main()
                             printf("Введённое вами число не является простым.\n");
                         }
                     }
-                    else if (scan3 == 1 && number <= MIN_PRIME_NUMBER)
+                    else if (status == 1 && number <= MIN_PRIME_NUMBER)
                     {
                         printf("Введённое вами число не может быть простым, так "
                         "как по определению простое число больше 1.\n");
                         printf("Попробуйте ещё раз, введя число больше 1.\n");
+                    }
+                    else if (status == -1)
+                    {
+                        printf("Ваш ввод некорректен, "
+                        "так как вы ввели не одно число.\n");
+                        printf("Попробуйте ещё раз\n");
                     }
                     else 
                     {
                         printf("Введённое вами число некорректно. "
                         "Учтите, что введённое число должно быть натуральным и большим чем 1.\n");
                         printf("Попробуйте ещё раз\n");
-                        flush();
                     }
                     break;
                 }
@@ -150,6 +181,12 @@ int main()
                     break;
                 }
             }
+        }
+        else if (status == -1)
+        {
+            printf("Введённый вами режим работы некорректен, "
+            "так как вы ввели не одно число.\n");
+            printf("Попробуйте ещё раз\n");
         }
         else
         {
@@ -163,6 +200,7 @@ int main()
         scanf(" %c", &repeat);
         flush();
     }
+    return 0;
 }
 /*
 int d = is_prime(13);
