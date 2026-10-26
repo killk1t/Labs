@@ -1,4 +1,6 @@
+#ifndef MAX_SIZE
 #define MAX_SIZE 10
+#endif
 int adding_matrixes (struct matrix1, struct matrix2);
 int subtracting_matrixes (struct matrix1, struct matrix2);
 int multiplying_matrixes (struct matrix1, struct matrix2);
