@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "matrix.h"
+#include "io.h"
 void print_matrix (struct Matrix smatrix)
 {
     for (int i = 0; i <= smatrix.rows - 1; i++)
