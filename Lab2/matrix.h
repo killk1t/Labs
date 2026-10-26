@@ -1,12 +1,8 @@
-#ifndef MAX_SIZE
+#ifndef MATRIX_H
+#define MATRIX_H
 #define MAX_SIZE 10
-#endif
-int adding_matrixes (struct matrix1, struct matrix2);
-int subtracting_matrixes (struct matrix1, struct matrix2);
-int multiplying_matrixes (struct matrix1, struct matrix2);
-int matrix_transpose (struct matrix1);
-int matrix_exponentiation (struct matrix1, int power);
-int finding_determinant (struct matrix1);
+#define INDEX_OUT_OF_RANGE 1
+
 struct Matrix 
 {
     double matrix[MAX_SIZE*MAX_SIZE];
@@ -14,3 +10,11 @@ struct Matrix
     int columns;
 };
 
+int add_matrices (struct Matrix *matrix1, struct Matrix *matrix2, struct Matrix *result);
+int subtract_matrices (struct Matrix *matrix1, struct Matrix *matrix2, struct Matrix *result);
+int multiply_matrices (struct Matrix *matrix1, struct Matrix *matrix2, struct Matrix *result);
+int transponse_matrix (struct Matrix matrix1);
+int matrix_exponentiation (struct Matrix matrix1, int power);
+int find_determinant (struct Matrix matrix1);
+int write_element(double value, int row, int column, struct Matrix *smatrix);
+#endif
