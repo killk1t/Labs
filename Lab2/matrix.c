@@ -10,6 +10,15 @@ int write_element(double value, int row, int column, struct Matrix *smatrix)
     *(p+row*columns+column) = value;
     return 0;
 }
+int read_element(struct Matrix smatrix, int row, int column, double *value)
+{
+    int rows = smatrix.rows;
+    int columns = smatrix.columns;
+    if (row<0 || row>rows-1) return INDEX_OUT_OF_RANGE;
+    if (column<0 || column>columns-1) return INDEX_OUT_OF_RANGE;
+    *value = *(smatrix.matrix + row*columns + column);
+    return 0;
+}
 /*
 3x2
 [1][2]
