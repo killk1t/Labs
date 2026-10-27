@@ -1,4 +1,5 @@
 #include "matrix.h"
+#include <stdio.h>
 int write_element(double value, int row, int column, struct Matrix *smatrix)
 {
     double *p = smatrix->matrix;
@@ -9,6 +10,7 @@ int write_element(double value, int row, int column, struct Matrix *smatrix)
     *(p+row*columns+column) = value;
     return 0;
 }
+
 int read_element(struct Matrix *smatrix, int row, int column, double *value)
 {
     int rows = smatrix->rows;
@@ -18,6 +20,69 @@ int read_element(struct Matrix *smatrix, int row, int column, double *value)
     *value = *(smatrix->matrix + row*columns + column);
     return 0;
 }
+
+int matrix_check(struct Matrix *smatrix)
+{
+    if (smatrix->rows < 1 || smatrix->columns < 1) return MATRIX_NOT_ENTERED;
+    else if (smatrix->rows > MAX_SIZE || smatrix->columns > MAX_SIZE) return MATRIX_TOO_BIG;
+    return 0;
+}
+
+int matrix_size_check(struct Matrix *matrix1, struct Matrix *matrix2)
+{
+    if (matrix1->rows != matrix2->rows || matrix1->columns != matrix2->columns) return SIZES_DONT_MATCH;
+    return 0;
+}
+
+int add_matrices (struct Matrix *matrix1, struct Matrix *matrix2, struct Matrix *result)
+{
+    if (matrix_check(matrix1) == MATRIX_NOT_ENTERED) return MATRIX_1_NOT_ENTERED;
+    if (matrix_check(matrix2) == MATRIX_NOT_ENTERED) return MATRIX_2_NOT_ENTERED;
+    if (matrix_check(matrix1) == MATRIX_TOO_BIG) return MATRIX_1_TOO_BIG;
+    if (matrix_check(matrix2) == MATRIX_TOO_BIG) return MATRIX_2_TOO_BIG;
+    if (matrix_size_check(matrix1, matrix2) == SIZES_DONT_MATCH) return SIZES_DONT_MATCH;
+    int rows = matrix1->rows;
+    int columns = matrix1->columns;
+    result->rows = rows;
+    result->columns = columns;
+    for (int row = 0; row <= rows - 1; row++)
+    {
+        for (int column = 0; column <= columns - 1; column++)
+        {
+            double value1, value2;
+            read_element(matrix1, row, column, &value1);
+            read_element(matrix2, row, column, &value2);
+            write_element(value1+value2, row, column, result);
+        }
+    }
+    return 0;
+}
+
+int subtract_matrices (struct Matrix *matrix1, struct Matrix *matrix2, struct Matrix *result)
+{
+    if (matrix_check(matrix1) == MATRIX_NOT_ENTERED) return MATRIX_1_NOT_ENTERED;
+    if (matrix_check(matrix2) == MATRIX_NOT_ENTERED) return MATRIX_2_NOT_ENTERED;
+    if (matrix_check(matrix1) == MATRIX_TOO_BIG) return MATRIX_1_TOO_BIG;
+    if (matrix_check(matrix2) == MATRIX_TOO_BIG) return MATRIX_2_TOO_BIG;
+    if (matrix_size_check(matrix1, matrix2) == SIZES_DONT_MATCH) return SIZES_DONT_MATCH;
+    int rows = matrix1->rows;
+    int columns = matrix1->columns;
+    result->rows = rows;
+    result->columns = columns;
+    for (int row = 0; row <= rows - 1; row++)
+    {
+        for (int column = 0; column <= columns - 1; column++)
+        {
+            double value1, value2;
+            read_element(matrix1, row, column, &value1);
+            read_element(matrix2, row, column, &value2);
+            write_element(value1-value2, row, column, result);
+        }
+    }
+    return 0;
+}
+
+
 /*
 3x2
 [1][2]

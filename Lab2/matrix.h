@@ -4,7 +4,12 @@
 #define INDEX_OUT_OF_RANGE 1
 #define MATRIX_NOT_ENTERED 2
 #define SIZES_DONT_MATCH 3
-#define CANT_MULTIPLY 4
+#define CANT_MULTIPLY 5
+#define MATRIX_TOO_BIG 6
+#define MATRIX_1_NOT_ENTERED 7
+#define MATRIX_2_NOT_ENTERED 8
+#define MATRIX_1_TOO_BIG 9
+#define MATRIX_2_TOO_BIG 10
 struct Matrix 
 {
     double matrix[MAX_SIZE*MAX_SIZE];
@@ -20,4 +25,6 @@ int matrix_exponentiation (struct Matrix matrix1, int power);
 int find_determinant (struct Matrix matrix1);
 int write_element(double value, int row, int column, struct Matrix *smatrix);
 int read_element(struct Matrix *smatrix, int row, int column, double *value);
+int matrix_check(struct Matrix *smatrix);
+int matrix_size_check(struct Matrix *matrix1, struct Matrix *matrix2);
 #endif
