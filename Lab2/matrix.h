@@ -13,9 +13,9 @@ struct Matrix
 int add_matrices (struct Matrix *matrix1, struct Matrix *matrix2, struct Matrix *result);
 int subtract_matrices (struct Matrix *matrix1, struct Matrix *matrix2, struct Matrix *result);
 int multiply_matrices (struct Matrix *matrix1, struct Matrix *matrix2, struct Matrix *result);
-int transponse_matrix (struct Matrix matrix1);
+int transpose_matrix (struct Matrix matrix1);
 int matrix_exponentiation (struct Matrix matrix1, int power);
 int find_determinant (struct Matrix matrix1);
 int write_element(double value, int row, int column, struct Matrix *smatrix);
-int read_element(struct Matrix smatrix, int row, int column, double *value);
+int read_element(struct Matrix *smatrix, int row, int column, double *value);
 #endif

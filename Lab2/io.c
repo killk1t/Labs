@@ -1,15 +1,16 @@
 #include <stdio.h>
 #include "matrix.h"
 #include "io.h"
-void print_matrix (struct Matrix smatrix)
+void print_matrix (struct Matrix *smatrix)
 {
-    for (int i = 0; i <= smatrix.rows - 1; i++)
+    for (int row = 0; row <= smatrix->rows - 1; row++)
     {
-        for (int j = 0; j <= smatrix.columns - 1; j++)
+        for (int column = 0; column <= smatrix->columns - 1; column++)
         {
-            double *p = smatrix.matrix;
-            printf("%3.2f\t", *(p+i*(smatrix.columns)+j));
-            if (j == smatrix.columns - 1) printf("\n");
+            double value;
+            read_element(smatrix, row, column, &value);
+            printf("%3.2f\t", value);
+            if (column == smatrix->columns - 1) printf("\n");
         }
     }
 }
