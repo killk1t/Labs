@@ -2,7 +2,9 @@
 #define MATRIX_H
 #define MAX_SIZE 10
 #define INDEX_OUT_OF_RANGE 1
-
+#define MATRIX_NOT_ENTERED 2
+#define SIZES_DONT_MATCH 3
+#define CANT_MULTIPLY 4
 struct Matrix 
 {
     double matrix[MAX_SIZE*MAX_SIZE];
