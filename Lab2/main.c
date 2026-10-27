@@ -3,6 +3,7 @@
 #include "io.h"
 int main(void)
 {
+    /*
     double c;
     struct Matrix a = {{1, 2, 3, 4, 5, 6}, 3, 2};
     struct Matrix op = {{81, 8, 1, 42, 4, 4}, 3, 2};
@@ -27,4 +28,13 @@ int main(void)
     //printf("%d", read_element(a, 1, 1, &c));
     //printf("%f", c);
     return 0;
+    */
+   struct Matrix a = {{1, 2, 3, 4, 5, 6}, 2, 3};
+   struct Matrix b = {{7, 8, 9, 10, 11, 12}, 3, 2};
+   struct Matrix result = {0};
+   multiply_matrices(&a, &b, &result);
+   print_matrix(&result);
+   transpose_matrix(&a, &a);
+   print_matrix(&a);
+   return 0;
 }

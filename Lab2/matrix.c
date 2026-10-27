@@ -34,6 +34,12 @@ int matrix_size_check(struct Matrix *matrix1, struct Matrix *matrix2)
     return 0;
 }
 
+int multiplier_check(struct Matrix *matrix1, struct Matrix *matrix2)
+{
+    if (matrix1->columns != matrix2->rows) return CANT_MULTIPLY;
+    return 0;
+}
+
 int add_matrices (struct Matrix *matrix1, struct Matrix *matrix2, struct Matrix *result)
 {
     if (matrix_check(matrix1) == MATRIX_NOT_ENTERED) return MATRIX_1_NOT_ENTERED;
@@ -87,19 +93,56 @@ int transpose_matrix (struct Matrix *matrix, struct Matrix *result)
     int check = matrix_check(matrix);
     if (check == MATRIX_NOT_ENTERED) return MATRIX_NOT_ENTERED;
     if (check == MATRIX_TOO_BIG) return MATRIX_TOO_BIG;
+    struct Matrix temporary;
     int rows = matrix->rows;
     int columns = matrix->columns;
-    result->rows = columns;
-    result->columns = rows;
+    temporary.rows = columns;
+    temporary.columns = rows;
     for (int row = 0; row <= columns - 1; row++)
     {
         for (int column = 0; column <= rows - 1; column++)
         {
             double value;
             read_element(matrix, column, row, &value);
-            write_element(value, row, column, result);
+            write_element(value, row, column, &temporary);
         }
     }
+    *result = temporary;
+    return 0;
+}
+
+int multiply_matrices (struct Matrix *matrix1, struct Matrix *matrix2, struct Matrix *result)
+{
+    int check1 = matrix_check(matrix1);
+    int check2 = matrix_check(matrix2);
+    if (check1 == MATRIX_NOT_ENTERED) return MATRIX_1_NOT_ENTERED;
+    if (check2 == MATRIX_NOT_ENTERED) return MATRIX_2_NOT_ENTERED;
+    if (check1 == MATRIX_TOO_BIG) return MATRIX_1_TOO_BIG;
+    if (check2 == MATRIX_TOO_BIG) return MATRIX_2_TOO_BIG;
+    if (multiplier_check(matrix1, matrix2) == CANT_MULTIPLY) return CANT_MULTIPLY;
+    struct Matrix temporary;
+    int rows = matrix1->rows;
+    int columns = matrix2->columns;
+    int counter = matrix1->columns;
+    temporary.rows = rows;
+    temporary.columns = columns;
+    for (int row = 0; row <= rows - 1; row++)
+    {
+        for (int column = 0; column <= columns - 1; column++)
+        {
+            double value = 0.0;
+            for (int count = 0; count <= counter - 1; count++)
+            {
+                double value1;
+                double value2;
+                read_element(matrix1, row, count, &value1);
+                read_element(matrix2, count, column, &value2);
+                value += (value1 * value2);
+            }
+            write_element(value, row, column, &temporary);
+        }
+    }
+    *result = temporary;
     return 0;
 }
 /*

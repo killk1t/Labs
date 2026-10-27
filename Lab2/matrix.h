@@ -27,4 +27,5 @@ int write_element(double value, int row, int column, struct Matrix *smatrix);
 int read_element(struct Matrix *smatrix, int row, int column, double *value);
 int matrix_check(struct Matrix *smatrix);
 int matrix_size_check(struct Matrix *matrix1, struct Matrix *matrix2);
+int multiplier_check(struct Matrix *matrix1, struct Matrix *matrix2);
 #endif
