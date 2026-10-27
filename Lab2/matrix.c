@@ -82,7 +82,26 @@ int subtract_matrices (struct Matrix *matrix1, struct Matrix *matrix2, struct Ma
     return 0;
 }
 
-
+int transpose_matrix (struct Matrix *matrix, struct Matrix *result)
+{
+    int check = matrix_check(matrix);
+    if (check == MATRIX_NOT_ENTERED) return MATRIX_NOT_ENTERED;
+    if (check == MATRIX_TOO_BIG) return MATRIX_TOO_BIG;
+    int rows = matrix->rows;
+    int columns = matrix->columns;
+    result->rows = columns;
+    result->columns = rows;
+    for (int row = 0; row <= columns - 1; row++)
+    {
+        for (int column = 0; column <= rows - 1; column++)
+        {
+            double value;
+            read_element(matrix, column, row, &value);
+            write_element(value, row, column, result);
+        }
+    }
+    return 0;
+}
 /*
 3x2
 [1][2]

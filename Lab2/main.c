@@ -5,6 +5,10 @@ int main(void)
 {
     double c;
     struct Matrix a = {{1, 2, 3, 4, 5, 6}, 3, 2};
+    struct Matrix op = {{81, 8, 1, 42, 4, 4}, 3, 2};
+    //struct Matrix test1 = {{1}, 1, 1};
+    struct Matrix result = {0};
+    print_matrix(&result);
     int b = write_element(2.0, 2, 1, &a); // a = {1, 2, 3, 4, 5, 2}
     if (b==INDEX_OUT_OF_RANGE) 
     {
@@ -16,8 +20,10 @@ int main(void)
     }
     else printf("%f\n", c);
         
-    print_matrix(&a);
-    
+    //print_matrix(&a);
+    //subtract_matrices(&op, &a, &result);
+    transpose_matrix(&op, &result);
+    print_matrix(&result);
     //printf("%d", read_element(a, 1, 1, &c));
     //printf("%f", c);
     return 0;
