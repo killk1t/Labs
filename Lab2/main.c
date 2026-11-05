@@ -1,8 +1,11 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #include "matrix.h"
 #include "io.h"
 int main(void)
 {
+    srand(time(NULL));
     /*
     double c;
     struct Matrix a = {{1, 2, 3, 4, 5, 6}, 3, 2};
@@ -28,7 +31,7 @@ int main(void)
     //printf("%d", read_element(a, 1, 1, &c));
     //printf("%f", c);
     return 0;
-    */
+    
    struct Matrix a = {{1, 2, 3, 4, 5, 6}, 2, 3};
    struct Matrix b = {{7, 8, 9, 10, 11, 12}, 3, 2};
    struct Matrix result = {0};
@@ -37,4 +40,11 @@ int main(void)
    transpose_matrix(&a, &a);
    print_matrix(&a);
    return 0;
+   */
+  struct Matrix a = {};
+  struct Matrix b = {};
+  fill_matrix(&a, 'A');
+  print_matrix(&a);
+  fill_matrix(&b, 'B');
+  print_matrix(&b);
 }

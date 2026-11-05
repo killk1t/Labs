@@ -10,6 +10,9 @@
 #define MATRIX_2_NOT_ENTERED 8
 #define MATRIX_1_TOO_BIG 9
 #define MATRIX_2_TOO_BIG 10
+#define END_OF_INPUT 11
+#define INPUT_TOO_LONG 12
+
 struct Matrix 
 {
     double matrix[MAX_SIZE*MAX_SIZE];
