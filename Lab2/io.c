@@ -166,3 +166,131 @@ void print_matrix (struct Matrix *smatrix)
         }
     }
 }
+
+
+void print_menu(void)
+{
+    printf("Выберите действие:\n");
+    printf("1 - Ввести или сгенерировать матрицу A\n");
+    printf("2 - Ввести или сгенерировать матрицу B\n");
+    printf("3 - Вывести матрицы A и B на экран\n");
+    printf("4 - Сложить матрицы\n");
+    printf("5 - Вычесть матрицу B из матрицы A\n");
+    printf("6 - Перемножить матрицы\n");
+    printf("7 - Транспонировать матрицу A или B\n");
+    printf("8 - Возвести матрицу в степень\n");
+    printf("9 - Найти определитель матрицы\n");
+    printf("0 - Завершить программу\n");
+}
+
+
+void print_error(int status)
+{
+    switch (status)
+    {
+        case INDEX_OUT_OF_RANGE:
+        {
+            printf("Неверный номер элемента\n");
+            break;
+        }
+        case MATRIX_NOT_ENTERED:
+        {
+            printf("Матрица не введена\n");
+            break;
+        }
+        case SIZES_DONT_MATCH:
+        {
+            printf("Размеры матриц A и B должны совпадать\n");
+            break;
+        }
+        case CANT_MULTIPLY:
+        {
+            printf("Данные матрицы невозможно перемножить\n");
+            printf("Число столбцов матрицы A должно равняться числу строк матрицы B\n");
+            break;
+        }
+        case MATRIX_TOO_BIG:
+        {
+            printf("Размер матрицы больше допустимого\n");
+            break;
+        }
+        case MATRIX_1_NOT_ENTERED:
+        {
+            printf("Матрица A не введена\n");
+            break;
+        }
+        case MATRIX_2_NOT_ENTERED:
+        {
+            printf("Матрица B не введена\n");
+            break;
+        }
+        case MATRIX_1_TOO_BIG:
+        {
+            printf("Размер матрицы A больше допустимого\n");
+            break;
+        }
+        case MATRIX_2_TOO_BIG:
+        {
+            printf("Размер матрицы B больше допустимого\n");
+            break;
+        }
+        default:
+        {
+            printf("Неизвестная ошибка (код %d)\n", status);
+        }
+    }
+}
+
+
+int choose_matrix(int *choice)
+{
+    printf("1 - A, 2 - B\n");
+    if (read_int(1, 2, choice) == END_OF_INPUT)
+    {
+        return END_OF_INPUT;
+    }
+    return 0;
+}
+
+
+int read_yes_or_no(int *answer)
+{
+    printf("Продолжить работу программы (Y/N)?\n");
+    while (1)
+    {
+        char buffer[MAX_LINE];
+        char letter;
+        int pos = 0;
+        int read_line_result = read_line(buffer, MAX_LINE);
+        if (read_line_result == END_OF_INPUT)
+        {
+            return END_OF_INPUT;
+        }
+        if (read_line_result == INPUT_TOO_LONG)
+        {
+            printf("Недопустимый ответ. Введите (Y/N)\n");
+            continue;
+        }
+        int res = sscanf(buffer, " %c %n", &letter, &pos);
+        if (res != 1 || buffer[pos] != '\0')
+        {
+            printf("Недопустимый ответ. Введите (Y/N)\n");
+            continue;
+        }
+        if (letter == 'Y' || letter == 'y')
+        {
+            *answer = 1;
+            return 0;
+        }
+        if (letter == 'N' || letter == 'n')
+        {
+            *answer = 0;
+            return 0;
+        }
+        else
+        {
+            printf("Недопустимый ответ. Введите (Y/N)\n");
+            continue;
+        }
+    }
+}

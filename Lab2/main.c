@@ -6,45 +6,168 @@
 int main(void)
 {
     srand(time(NULL));
-    /*
-    double c;
-    struct Matrix a = {{1, 2, 3, 4, 5, 6}, 3, 2};
-    struct Matrix op = {{81, 8, 1, 42, 4, 4}, 3, 2};
-    //struct Matrix test1 = {{1}, 1, 1};
+    struct Matrix a = {0};
+    struct Matrix b = {0};
     struct Matrix result = {0};
-    print_matrix(&result);
-    int b = write_element(2.0, 2, 1, &a); // a = {1, 2, 3, 4, 5, 2}
-    if (b==INDEX_OUT_OF_RANGE) 
+    int choice;
+    while (1)
     {
-        printf("ОШИБКА:\tЭлемента матрицы с таким индексом не существует\n");
+        print_menu();
+        if(read_int(0, 9, &choice) == END_OF_INPUT)
+        {
+            printf("Окончание ввода: Работа программы завершена.\n");
+            return 0;
+        }
+        if (choice == 0)
+        {
+            printf("Работа программы завершена.\n");
+            return 0;
+        }
+        switch(choice)
+        {
+            case 1:
+            {
+                if (fill_matrix(&a, 'A') == END_OF_INPUT)
+                {
+                    printf("Окончание ввода: Работа программы завершена.\n");
+                    return 0;
+                }
+                break;
+            }
+            case 2:
+            {
+                if (fill_matrix(&b, 'B') == END_OF_INPUT)
+                {
+                    printf("Окончание ввода: Работа программы завершена.\n");
+                    return 0;
+                }
+                break;
+            }
+            case 3:
+            {
+                if (matrix_check(&a) == 0)
+                {
+                    printf("Матрица A:\n");
+                    print_matrix(&a);
+                }
+                else
+                {
+                    printf("Матрица A не введена\n");
+                }
+                if (matrix_check(&b) == 0)
+                {
+                    printf("Матрица B:\n");
+                    print_matrix(&b);
+                }
+                else
+                {
+                    printf("Матрица B не введена\n");
+                }
+                break;
+            }
+            case 4:
+            {
+                int status;
+                status = add_matrices(&a, &b, &result);
+                if (status == 0)
+                {
+                    printf("Результат:\n");
+                    print_matrix(&result);
+                }
+                else
+                {
+                   print_error(status);
+                }
+                break;
+            }
+            case 5:
+            {
+                int status;
+                status = subtract_matrices(&a, &b, &result);
+                if (status == 0)
+                {
+                    printf("Результат:\n");
+                    print_matrix(&result);
+                }
+                else
+                {
+                    print_error(status);
+                }
+                break;
+            }
+            case 6:
+            {
+                int status;
+                status = multiply_matrices(&a, &b, &result);
+                if (status == 0)
+                {
+                    printf("Результат:\n");
+                    print_matrix(&result);
+                }
+                else
+                {
+                    print_error(status);
+                }
+                break;
+            }
+            case 7:
+            {
+                int which, status;
+                printf("Выберите матрицу для транспонирования:\n");
+                if (choose_matrix(&which) == END_OF_INPUT)
+                {
+                    printf("Окончание ввода: Работа программы завершена.\n");
+                    return 0;
+                }
+                if (which == 1)
+                {
+                    status = transpose_matrix(&a, &result);
+                    if (status == 0)
+                    {
+                        printf("Транспонированная матрица A:\n");
+                        print_matrix(&result);
+                    }
+                    else
+                    {
+                        print_error(status);
+                    }
+                    
+                }
+                if (which == 2)
+                {
+                    status = transpose_matrix(&b, &result);
+                    if (status == 0)
+                    {
+                        printf("Транспонированная матрица B:\n");
+                        print_matrix(&result);
+                    }
+                    else
+                    {
+                        print_error(status);
+                    }
+                }
+                break;
+            }
+            case 8:
+            {
+                printf("Заглушка 8\n");
+                break;
+            }
+            case 9:
+            {
+                printf("Заглушка 9");
+            }
+        }
+        int again;
+        if (read_yes_or_no(&again) == END_OF_INPUT)
+        {
+            printf("Окончание ввода: Работа программы завершена.\n");
+            return 0;
+        }
+        if (again == 0)
+        {
+            printf("Работа программы завершена.\n");
+            return 0;
+        }
     }
-    if (read_element(&a, 1, 1, &c) == INDEX_OUT_OF_RANGE)
-    {
-        printf("ОШИБКА:\tЭлемента матрицы с таким индексом не существует\n");
-    }
-    else printf("%f\n", c);
-        
-    //print_matrix(&a);
-    //subtract_matrices(&op, &a, &result);
-    transpose_matrix(&op, &result);
-    print_matrix(&result);
-    //printf("%d", read_element(a, 1, 1, &c));
-    //printf("%f", c);
-    return 0;
-    
-   struct Matrix a = {{1, 2, 3, 4, 5, 6}, 2, 3};
-   struct Matrix b = {{7, 8, 9, 10, 11, 12}, 3, 2};
-   struct Matrix result = {0};
-   multiply_matrices(&a, &b, &result);
-   print_matrix(&result);
-   transpose_matrix(&a, &a);
-   print_matrix(&a);
-   return 0;
-   */
-  struct Matrix a = {};
-  struct Matrix b = {};
-  fill_matrix(&a, 'A');
-  print_matrix(&a);
-  fill_matrix(&b, 'B');
-  print_matrix(&b);
 }
