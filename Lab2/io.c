@@ -234,6 +234,22 @@ void print_error(int status)
             printf("Размер матрицы B больше допустимого\n");
             break;
         }
+        case MATRIX_NOT_SQUARE:
+        {
+            printf("Матрица должна быть квадратной (NxN)\n");
+            break;
+        }
+        case RESULT_OVERFLOW:
+        {
+            printf("Выбранное с данной матрицей действие приведёт к переполнению\n");
+            break;
+        }
+        case POWER_OUT_OF_RANGE:
+        {
+            printf("Некорректное значение для степени\n");
+            printf("Степень должна быть от 0 до %d\n", MAX_POWER);
+            break;
+        }
         default:
         {
             printf("Неизвестная ошибка (код %d)\n", status);

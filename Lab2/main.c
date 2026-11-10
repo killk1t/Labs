@@ -10,6 +10,8 @@ int main(void)
     struct Matrix b = {0};
     struct Matrix result = {0};
     int choice;
+    double det;
+    int again;
     while (1)
     {
         print_menu();
@@ -150,15 +152,87 @@ int main(void)
             }
             case 8:
             {
-                printf("Заглушка 8\n");
+                int which, status, power;
+                printf("Выберите матрицу для возведения в степень:\n");
+                if (choose_matrix(&which) == END_OF_INPUT)
+                {
+                    printf("Окончание ввода: Работа программы завершена.\n");
+                    return 0;
+                }
+                printf("Введите степень, в которую вы хотите возвести матрицу (от 0 до %d)\n", MAX_POWER);
+                if (read_int(0, MAX_POWER, &power) == END_OF_INPUT)
+                {
+                    printf("Окончание ввода: Работа программы завершена.\n");
+                    return 0;
+                }
+                if (which == 1)
+                {
+                    status = matrix_exponentiation(&a, power, &result);
+                    if (status == 0)
+                    {
+                        printf("Матрица A в %d степени:\n", power);
+                        print_matrix(&result);
+                    }
+                    else
+                    {
+                        print_error(status);
+                    }
+                    
+                }
+                if (which == 2)
+                {
+                    status = matrix_exponentiation(&b, power, &result);
+                    if (status == 0)
+                    {
+                        printf("Матрица B в %d степени:\n", power);
+                        print_matrix(&result);
+                    }
+                    else
+                    {
+                        print_error(status);
+                    }
+                }
                 break;
             }
             case 9:
             {
-                printf("Заглушка 9");
+                int which, status;
+                printf("Выберите матрицу, у которой вы хотите найти определитель:\n");
+                if (choose_matrix(&which) == END_OF_INPUT)
+                {
+                    printf("Окончание ввода: Работа программы завершена.\n");
+                    return 0;
+                }
+                if (which == 1)
+                {
+                    status = find_determinant(&a, &det);
+                    if (status == 0)
+                    {
+                        printf("Определитель матрицы A:\n");
+                        printf("%.0f\n", det);
+                    }
+                    else
+                    {
+                        print_error(status);
+                    }
+                    
+                }
+                if (which == 2)
+                {
+                    status = find_determinant(&b, &det);
+                    if (status == 0)
+                    {
+                        printf("Определитель матрицы B:\n");
+                        printf("%.0f\n", det);
+                    }
+                    else
+                    {
+                        print_error(status);
+                    }
+                }
+                break;
             }
         }
-        int again;
         if (read_yes_or_no(&again) == END_OF_INPUT)
         {
             printf("Окончание ввода: Работа программы завершена.\n");
