@@ -15,9 +15,11 @@ int main()
     {
         printf("NOT_ENOUGH_MEMORY");
     }
-    else
+    else if (status == 0)
     {
         printf("%s\n", pointer);
+        int b = save_row(pointer);
+        printf("%d\n", b);
         free(pointer);
     }
 }

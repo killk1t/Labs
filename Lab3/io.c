@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
+#include <math.h>
 #include "io.h"
 
 int read_line (char **line)
@@ -52,4 +54,48 @@ int read_line (char **line)
     return 0;
 }
 
+
+int save_row (char *pointer)
+{
+    int i = 0, counter = 0, j = 0;
+    while (pointer[j] != '\0')
+    {
+        if(pointer[j] == ',')
+        {
+            pointer[j] = '.';
+        }
+        j++;
+    }
+    while (pointer[i] != '\0')
+    {
+        char *end;
+        if (isspace((unsigned char)pointer[i]))
+        {
+            i++;
+            continue;
+        }
+        double value = strtod(pointer + i, &end);
+        if (end == pointer + i)
+        {
+            return INCORRECT_INPUT;
+        }
+        if (isnan(value) || isinf(value))
+        {
+            return VALUE_TOO_BIG;
+        }
+        if (*end != '\0' && !isspace((unsigned char)*end))
+        {
+            return INCORRECT_INPUT;
+        }
+        //adding to my structure
+        counter += 1;
+        i = end - pointer;
+        
+    }
+    if (counter == 0)
+    {
+        return EMPTY_LINE;
+    }
+    return 0;
+}
 //функция, которая проверяет каждый элемент этой строки и если он нас устраивает записывает его
