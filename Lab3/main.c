@@ -27,12 +27,23 @@ int main()
     */
     struct Queue test = {};
     enqueue(&test, 15.4);
-    double test_value = test.tail->value;
-    double value;
-    printf("%lf\n", test_value);
     enqueue(&test, 13.4);
-    test_value = test.tail->value;
-    printf("%lf\n", test_value);
+    enqueue(&test, 4343334);
+    double value;
+    double test_tail = test.tail->value;
+    double test_head = test.head->value;
+    /*
+    printf("%lf\n", test_tail);
+    printf("%lf\n", test_head);
     dequeue(&test, &value);
     printf("%lf\n", value);
+    int a = clear_queue(&test);
+    printf("%d\n", a);
+    */
+    double second_value;
+    find_element(&test, 1, &second_value);
+    printf("%lf\n", second_value);
+    change_element(&test, 1, 81);
+    find_element(&test, 1, &second_value);
+    printf("%lf\n", second_value);
 }

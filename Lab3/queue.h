@@ -15,4 +15,7 @@ struct Queue
 
 int enqueue(struct Queue *queue, double value);
 int dequeue(struct Queue *queue, double *value);
+int clear_queue(struct Queue *queue);
+int find_element(struct Queue *queue, int number, double *value);
+int change_element(struct Queue *queue, int number, double new_value);
 #endif 

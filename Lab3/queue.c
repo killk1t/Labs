@@ -54,7 +54,52 @@ int clear_queue(struct Queue *queue)
     return 0;
 }
 
-int finding_element(struct Queue *queue)
+int find_element(struct Queue *queue, int number, double *value)
 {
-    
+    if (number < 0 || number > (queue->size - 1))
+    {
+        return NUMBER_OUT_OF_RANGE;
+    }
+    for (int counter = 0; counter < queue->size; counter++)
+    {
+        double temp_value;
+        if (dequeue(queue, &temp_value))
+        {
+            return QUEUE_IS_EMPTY;
+        }
+        if (counter == number)
+        {
+            *value = temp_value;
+        }
+        if (enqueue(queue, temp_value))
+        {
+            return NOT_ENOUGH_MEMORY;
+        }
+    }
+    return 0;
+}
+
+int change_element(struct Queue *queue, int number, double new_value)
+{
+    if (number < 0 || number > (queue->size - 1))
+    {
+        return NUMBER_OUT_OF_RANGE;
+    }
+    for (int counter = 0; counter < queue->size; counter++)
+    {
+        double temp_value;
+        if (dequeue(queue, &temp_value))
+        {
+            return QUEUE_IS_EMPTY;
+        }
+        if (counter == number)
+        {
+            temp_value = new_value;
+        }
+        if (enqueue(queue, temp_value))
+        {
+            return NOT_ENOUGH_MEMORY;
+        }
+    }
+    return 0;
 }

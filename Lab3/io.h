@@ -6,6 +6,7 @@
 #define VALUE_TOO_BIG 5
 #define EMPTY_LINE 6
 #define QUEUE_IS_EMPTY 7
+#define NUMBER_OUT_OF_RANGE 8
 int read_line(char **line);
 int save_row (char *pointer);
 #endif
