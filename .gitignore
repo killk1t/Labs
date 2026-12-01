@@ -1,1 +1,5 @@
 *.exe
+*.out
+Lab2/lab2
+Lab3/lab3
+test.c
