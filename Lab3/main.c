@@ -1,8 +1,9 @@
 #include <stdio.h>
-#include "io.h"
-#include "queue.h"
 #include <stdlib.h>
 #include <string.h>
+#include "io.h"
+#include "queue.h"
+#include "sorting.h"
 
 int main()
 {
@@ -41,9 +42,16 @@ int main()
     printf("%d\n", a);
     */
     double second_value;
+    /*
     find_element(&test, 1, &second_value);
     printf("%lf\n", second_value);
     change_element(&test, 1, 81);
     find_element(&test, 1, &second_value);
     printf("%lf\n", second_value);
+    */
+    int a = quick_sorting(&test);
+    printf("%d\n", a);
+    find_element(&test, 1, &second_value);
+    printf("%lf\n", second_value);
+    
 }
