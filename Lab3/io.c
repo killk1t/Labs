@@ -4,6 +4,7 @@
 #include <ctype.h>
 #include <math.h>
 #include "io.h"
+#include "queue.h"
 
 int read_line (char **line)
 {
@@ -55,7 +56,7 @@ int read_line (char **line)
 }
 
 
-int save_row (char *pointer)
+int save_row (char *pointer, struct Queue *queue)
 {
     int i = 0, counter = 0, j = 0;
     while (pointer[j] != '\0')
@@ -77,17 +78,24 @@ int save_row (char *pointer)
         double value = strtod(pointer + i, &end);
         if (end == pointer + i)
         {
+            clear_queue(queue);
             return INCORRECT_INPUT;
         }
         if (isnan(value) || isinf(value))
         {
+            clear_queue(queue);
             return VALUE_TOO_BIG;
         }
         if (*end != '\0' && !isspace((unsigned char)*end))
         {
+            clear_queue(queue);
             return INCORRECT_INPUT;
         }
-        //adding to my structure
+        if(enqueue(queue, value))
+        {
+            clear_queue(queue);
+            return NOT_ENOUGH_MEMORY;
+        }
         counter += 1;
         i = end - pointer;
         

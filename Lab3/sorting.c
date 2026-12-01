@@ -2,6 +2,7 @@
 #include <float.h>
 #include "queue.h"
 #include "io.h"
+#include "sorting.h"
 
 
 int straight_selection_sorting (struct Queue *queue)
