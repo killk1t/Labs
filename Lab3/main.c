@@ -28,6 +28,7 @@ int main()
         dequeue(&test, &test_value);
         printf("%lf\n", test_value);
     }
+    add_queue_to_file(stdout, &test);
     /*
     struct Queue test = {};
     enqueue(&test, 15.4);

@@ -107,3 +107,27 @@ int save_row (char *pointer, struct Queue *queue)
     return 0;
 }
 //функция, которая проверяет каждый элемент этой строки и если он нас устраивает записывает его
+
+int add_queue_to_file(FILE *fp, struct Queue *queue)
+{
+    if (fp == NULL)
+    {
+        return FILE_CANT_BE_OPENED;
+    }
+    for (int i = 0; i < queue->size; i++)
+    {
+        double value;
+        dequeue(queue, &value);
+        fprintf(fp, "%.15g", value);
+        if(enqueue(queue, value))
+        {
+            return NOT_ENOUGH_MEMORY;
+        }
+        if (i < (queue->size - 1))
+        {
+            putc(' ', fp);
+        }
+    }
+    putc('\n', fp);
+    return 0;
+}
