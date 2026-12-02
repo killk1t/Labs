@@ -110,10 +110,6 @@ int save_row (char *pointer, struct Queue *queue)
 
 int add_queue_to_file(FILE *fp, struct Queue *queue)
 {
-    if (fp == NULL)
-    {
-        return FILE_CANT_BE_OPENED;
-    }
     for (int i = 0; i < queue->size; i++)
     {
         double value;
@@ -130,4 +126,50 @@ int add_queue_to_file(FILE *fp, struct Queue *queue)
     }
     putc('\n', fp);
     return 0;
+}
+
+
+int read_yes_or_no(int *answer)
+{
+    printf("Продолжить работу программы (Y/N)?\n");
+    while (1)
+    {
+        char *pointer;
+        char letter;
+        int pos = 0;
+        int read_line_result = read_line(&pointer);
+        if (read_line_result == END_OF_INPUT)
+        {
+            return END_OF_INPUT;
+        }
+        if (read_line_result == NOT_ENOUGH_MEMORY)
+        {
+            return NOT_ENOUGH_MEMORY;
+        }
+        int res = sscanf(pointer, " %c %n", &letter, &pos);
+        if (res != 1 || pointer[pos] != '\0')
+        {
+            printf("Недопустимый ответ. Введите (Y/N)\n");
+            free(pointer);
+            continue;
+        }
+        if (letter == 'Y' || letter == 'y')
+        {
+            *answer = 1;
+            free(pointer);
+            return 0;
+        }
+        if (letter == 'N' || letter == 'n')
+        {
+            *answer = 0;
+            free(pointer);
+            return 0;
+        }
+        else
+        {
+            printf("Недопустимый ответ. Введите (Y/N)\n");
+            free(pointer);
+            continue;
+        }
+    }
 }

@@ -14,4 +14,5 @@
 int read_line(char **line);
 int save_row (char *pointer, struct Queue *queue);
 int add_queue_to_file(FILE *fp, struct Queue *queue);
+int read_yes_or_no(int *answer);
 #endif

@@ -7,51 +7,104 @@
 
 int main()
 {
-    struct Queue test = {};
-    double test_value;
+    struct Queue queue = {};
     char *pointer;
-    int status = read_line(&pointer);
-    if (status == END_OF_INPUT)
+    int again;
+    while (1)
     {
-        printf("EOF");
-    }
-    if (status == NOT_ENOUGH_MEMORY)
-    {
-        printf("NOT_ENOUGH_MEMORY");
-    }
-    else if (status == 0)
-    {
-        printf("%s\n", pointer);
-        int b = save_row(pointer, &test);
-        printf("%d\n", b);
+        printf("Введите последовательность чисел через пробел\n");
+        int status = read_line(&pointer);
+        if (status == END_OF_INPUT)
+        {
+            printf("EOF: Работа программы завершена.\n");
+            return 0;
+        }
+        if (status == NOT_ENOUGH_MEMORY)
+        {
+            printf("На вашем устройстве недостаточно памяти, чтобы произвести эту операцию\n");
+            return 1;
+        }
+        int status_2 = save_row(pointer, &queue);
         free(pointer);
-        dequeue(&test, &test_value);
-        printf("%lf\n", test_value);
+        if (status_2 == INCORRECT_INPUT)
+        {
+            printf("В введённой последовательности могут быть только числа\n");
+            continue;
+        }
+        if (status_2 == VALUE_TOO_BIG)
+        {
+            printf("Введённое значение слишком большое\n");
+            continue;
+        }
+        if (status_2 == NOT_ENOUGH_MEMORY)
+        {
+            printf("На вашем устройстве недостаточно памяти, чтобы произвести эту операцию\n");
+            return 1;
+        }
+        if (status_2 == EMPTY_LINE)
+        {
+            printf("Введена пустая строка. Введите последовательность чисел\n");
+            continue;
+        }
+        FILE *fp = fopen("main.txt", "w");
+        if (fp == NULL)
+        {
+            printf("Не удалось открыть файл\n");
+            return 1;
+        }
+        if (add_queue_to_file(fp, &queue))
+        {
+            printf("На вашем устройстве недостаточно памяти, чтобы произвести эту операцию\n");
+            fclose(fp);
+            return 1;
+        }
+        if (straight_selection_sorting(&queue))
+        {
+            printf("На вашем устройстве недостаточно памяти, чтобы произвести эту операцию\n");
+            fclose(fp);
+            return 1;
+        }
+        /*
+        if (quick_sorting(&queue))
+        {
+            printf("На вашем устройстве недостаточно памяти, чтобы произвести эту операцию\n");
+            fclose(fp);
+            return 0;
+        }
+        */
+        if (add_queue_to_file(fp, &queue))
+        {
+            printf("На вашем устройстве недостаточно памяти, чтобы произвести эту операцию\n");
+            fclose(fp);
+            return 1;
+        }
+        if (ferror(fp) != 0)
+        {
+            printf("Ошибка при записи в файл\n");
+            fclose(fp);
+            return 1;
+        }
+        if (fclose(fp) != 0)
+        {
+            printf("Ошибка при записи в файл\n");
+            return 1;
+        }
+        clear_queue(&queue);
+        int status_3 = read_yes_or_no(&again);
+        if (status_3 == END_OF_INPUT)
+        {
+            printf("Окончание ввода: Работа программы завершена.\n");
+            return 0;
+        }
+        if (status_3 == NOT_ENOUGH_MEMORY)
+        {
+            printf("На вашем устройстве недостаточно памяти, чтобы произвести эту операцию\n");
+            return 1;
+        }
+        if (again == 0)
+        {
+            printf("Работа программы завершена\n");
+            return 0;
+        }
     }
-    add_queue_to_file(stdout, &test);
-    /*
-    struct Queue test = {};
-    enqueue(&test, 15.4);
-    enqueue(&test, 13.4);
-    enqueue(&test, 4343334);
-    double value;
-    double test_tail = test.tail->value;
-    double test_head = test.head->value;
-    printf("%lf\n", test_tail);
-    printf("%lf\n", test_head);
-    dequeue(&test, &value);
-    printf("%lf\n", value);
-    int a = clear_queue(&test);
-    printf("%d\n", a);
-    double second_value;
-    find_element(&test, 1, &second_value);
-    printf("%lf\n", second_value);
-    change_element(&test, 1, 81);
-    find_element(&test, 1, &second_value);
-    printf("%lf\n", second_value);
-    int a = quick_sorting(&test);
-    printf("%d\n", a);
-    find_element(&test, 1, &second_value);
-    printf("%lf\n", second_value);
-    */
 }
