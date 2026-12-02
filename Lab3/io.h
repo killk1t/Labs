@@ -11,7 +11,7 @@
 #define NUMBER_OUT_OF_RANGE 8
 #define FILE_CANT_BE_OPENED 9
 #define FILE_CANT_BE_CLOSED 10
-int read_line(char **line);
+int read_line (char **line, FILE *fp);
 int save_row (char *pointer, struct Queue *queue);
 int add_queue_to_file(FILE *fp, struct Queue *queue);
 int read_yes_or_no(int *answer);

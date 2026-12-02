@@ -6,7 +6,7 @@
 #include "io.h"
 #include "queue.h"
 
-int read_line (char **line)
+int read_line (char **line, FILE *fp)
 {
     char *p, *q;
     //printf("Введите строку\n");
@@ -18,7 +18,7 @@ int read_line (char **line)
         return NOT_ENOUGH_MEMORY;
     }
      
-    if (fgets(p, cap, stdin) == NULL) 
+    if (fgets(p, cap, fp) == NULL) 
     {
         free(p);
         return END_OF_INPUT;
@@ -40,7 +40,7 @@ int read_line (char **line)
         }            
         p = q;
         cap = cap * 2;
-        if (fgets(p + len, cap - len, stdin) == NULL) 
+        if (fgets(p + len, cap - len, fp) == NULL) 
         {
             break;
         }
@@ -137,7 +137,7 @@ int read_yes_or_no(int *answer)
         char *pointer;
         char letter;
         int pos = 0;
-        int read_line_result = read_line(&pointer);
+        int read_line_result = read_line(&pointer, stdin);
         if (read_line_result == END_OF_INPUT)
         {
             return END_OF_INPUT;
