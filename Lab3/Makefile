@@ -18,4 +18,7 @@ io.o: io.c io.h queue.h
 	gcc -c io.c -o io.o
 
 clean: 
-	rm -f lab3 *.o
+	rm -f lab3 gen *.o
+
+gen: generator.c
+	gcc generator.c -o gen
