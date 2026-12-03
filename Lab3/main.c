@@ -208,7 +208,7 @@ int main(int argc, char *argv[])
         struct Queue test_queue_fast = {0};
         FILE *tfp;
         int test_sizes[] = {5000, 10000, 15000, 20000, 25000, 30000};
-        printf("n\tselection\tquicksort\n");
+        printf("%-6s\t%12s\t%12s\n", "n", "selection", "quicksort");
         for (int i = 0; i < 6; i++)
         {
             char name[32];
@@ -280,7 +280,7 @@ int main(int argc, char *argv[])
             }
             clock_t quicksort_finish = clock();
             double quicksort_time = (double)(quicksort_finish - quicksort_start) * 1000000 / CLOCKS_PER_SEC;
-            printf("%d\t%.0f\t%.0f\n", test_sizes[i], straight_selection_time, quicksort_time);
+            printf("%-6d\t%12.0f\t%12.0f\n", test_sizes[i], straight_selection_time, quicksort_time);
             fclose(tfp);
             clear_queue(&test_queue);
             clear_queue(&test_queue_fast);
