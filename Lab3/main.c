@@ -183,6 +183,7 @@ int main(int argc, char *argv[])
                 return 1;
             }
             clear_queue(&queue);
+            printf("Последовательность и её отсортированная версия успешно записались в файл main.txt\n");
             int status_3 = read_yes_or_no(&again);
             if (status_3 == END_OF_INPUT)
             {
