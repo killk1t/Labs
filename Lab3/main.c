@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include "io.h"
 #include "queue.h"
 #include "sorting.h"
@@ -200,9 +201,95 @@ int main(int argc, char *argv[])
             }
         }   
     }
+
+    else if (argc == 2 && !strcmp(argv[1], "--tests"))
+    {
+        struct Queue test_queue = {0};
+        struct Queue test_queue_fast = {0};
+        FILE *tfp;
+        int test_sizes[] = {5000, 10000, 15000, 20000, 25000, 30000};
+        printf("n\tselection\tquicksort\n");
+        for (int i = 0; i < 6; i++)
+        {
+            char name[32];
+            snprintf(name, sizeof name, "tests/test_%d.txt", test_sizes[i]);
+            if ((tfp = fopen(name, "r")) == NULL)
+            {
+                printf("Тестовые файл %s не смог быть прочитан\n", name);
+                return 1;
+            }
+            int tstatus = read_line(&pointer, tfp);
+            if (tstatus == END_OF_INPUT)
+            {
+                printf("Тестовый файл %s пуст\n", name);
+                fclose(tfp);
+                return 1;
+            }
+            if (tstatus == NOT_ENOUGH_MEMORY)
+            {
+                printf("На вашем устройстве недостаточно памяти\n");
+                fclose(tfp);
+                return 1;
+            }
+            int tstatus_2 = save_row(pointer, &test_queue);
+            int tstatus_3 = save_row(pointer, &test_queue_fast);
+            free(pointer);
+            if (tstatus_2 == INCORRECT_INPUT || tstatus_2 == VALUE_TOO_BIG || tstatus_2 == EMPTY_LINE)
+            {
+                printf("В файле %s содержится неправильная числовая последовательность\n", name);
+                fclose(tfp);
+                return 1;
+            }
+            if (tstatus_2 == NOT_ENOUGH_MEMORY)
+            {
+                printf("На вашем устройстве недостаточно памяти\n");
+                fclose(tfp);
+                return 1;
+            }
+            if (tstatus_3 == INCORRECT_INPUT || tstatus_3 == VALUE_TOO_BIG || tstatus_3 == EMPTY_LINE)
+            {
+                printf("В файле %s содержится неправильная числовая последовательность\n", name);
+                clear_queue(&test_queue);
+                fclose(tfp);
+                return 1;
+            }
+            if (tstatus_3 == NOT_ENOUGH_MEMORY)
+            {
+                printf("На вашем устройстве недостаточно памяти\n");
+                clear_queue(&test_queue);
+                fclose(tfp);
+                return 1;
+            }
+            clock_t straight_selection_start = clock();
+            if (straight_selection_sorting(&test_queue))
+            {
+                printf("На вашем устройстве недостаточно памяти\n");
+                fclose(tfp);
+                return 1;
+            }
+            clock_t straight_selection_finish = clock();
+            double straight_selection_time = (double)(straight_selection_finish - straight_selection_start) * 1000000 / CLOCKS_PER_SEC;
+
+            clock_t quicksort_start = clock();
+            if (quick_sorting(&test_queue_fast))
+            {
+                printf("На вашем устройстве недостаточно памяти\n");
+                clear_queue(&test_queue);
+                fclose(tfp);
+                return 1;
+            }
+            clock_t quicksort_finish = clock();
+            double quicksort_time = (double)(quicksort_finish - quicksort_start) * 1000000 / CLOCKS_PER_SEC;
+            printf("%d\t%.0f\t%.0f\n", test_sizes[i], straight_selection_time, quicksort_time);
+            fclose(tfp);
+            clear_queue(&test_queue);
+            clear_queue(&test_queue_fast);
+        }
+        return 0;  
+    }
     else
     {
-        printf("Чтобы использовать программу введите ./lab3 [--file <имя файла>]\n");
+        printf("Чтобы использовать программу введите %s [--file <имя файла> | --tests]\n", argv[0]);
         return 1;
     }
 }
