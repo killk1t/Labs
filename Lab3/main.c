@@ -39,9 +39,9 @@ int main(int argc, char *argv[])
             }
             int rstatus_2 = save_row(pointer, &queue);
             free(pointer);
-            if (rstatus_2 == INCORRECT_INPUT || rstatus_2 == VALUE_TOO_BIG || rstatus_2 == EMPTY_LINE)
+            if (rstatus_2 == EMPTY_LINE)
             {
-                printf("В файле %s содержится неправильная числовая последовательность\n", argv[2]);
+                printf("В файле %s нет слов\n", argv[2]);
                 fclose(rfp);
                 return 1;
             }
@@ -70,9 +70,9 @@ int main(int argc, char *argv[])
             }
             int rstatus_4 = save_row(pointer, &sorted_queue);
             free(pointer);
-            if (rstatus_4 == INCORRECT_INPUT || rstatus_4 == VALUE_TOO_BIG || rstatus_4 == EMPTY_LINE)
+            if (rstatus_4 == EMPTY_LINE)
             {
-                printf("В файле %s содержится неправильная числовая последовательность\n", argv[2]);
+                printf("В файле %s нет слов\n", argv[2]);
                 clear_queue(&queue);
                 fclose(rfp);
                 return 1;
@@ -105,7 +105,7 @@ int main(int argc, char *argv[])
     {
         while (1)
         {
-            printf("Введите последовательность чисел через пробел\n");
+            printf("Введите последовательность слов через пробел\n");
             int status = read_line(&pointer, stdin);
             if (status == END_OF_INPUT)
             {
@@ -119,16 +119,6 @@ int main(int argc, char *argv[])
             }
             int status_2 = save_row(pointer, &queue);
             free(pointer);
-            if (status_2 == INCORRECT_INPUT)
-            {
-                printf("В введённой последовательности могут быть только числа\n");
-                continue;
-            }
-            if (status_2 == VALUE_TOO_BIG)
-            {
-                printf("Введённое значение слишком большое\n");
-                continue;
-            }
             if (status_2 == NOT_ENOUGH_MEMORY)
             {
                 printf("На вашем устройстве недостаточно памяти, чтобы произвести эту операцию\n");
@@ -136,7 +126,7 @@ int main(int argc, char *argv[])
             }
             if (status_2 == EMPTY_LINE)
             {
-                printf("Введена пустая строка. Введите последовательность чисел\n");
+                printf("Введена пустая строка. Введите последовательность слов\n");
                 continue;
             }
             FILE *fp = fopen("main.txt", "w");
@@ -212,11 +202,11 @@ int main(int argc, char *argv[])
         printf("%-6s\t%12s\t%12s\n", "n", "selection", "quicksort");
         for (int i = 0; i < 6; i++)
         {
-            char name[32];
-            snprintf(name, sizeof name, "tests/test_%d.txt", test_sizes[i]);
+            char name[64];
+            snprintf(name, sizeof name, "tests/custom_comparison_test_%d.txt", test_sizes[i]);
             if ((tfp = fopen(name, "r")) == NULL)
             {
-                printf("Тестовые файл %s не смог быть прочитан\n", name);
+                printf("Тестовый файл %s не смог быть прочитан\n", name);
                 return 1;
             }
             int tstatus = read_line(&pointer, tfp);
@@ -235,9 +225,9 @@ int main(int argc, char *argv[])
             int tstatus_2 = save_row(pointer, &test_queue);
             int tstatus_3 = save_row(pointer, &test_queue_fast);
             free(pointer);
-            if (tstatus_2 == INCORRECT_INPUT || tstatus_2 == VALUE_TOO_BIG || tstatus_2 == EMPTY_LINE)
+            if (tstatus_2 == EMPTY_LINE)
             {
-                printf("В файле %s содержится неправильная числовая последовательность\n", name);
+                printf("В файле %s нет слов\n", name);
                 fclose(tfp);
                 return 1;
             }
@@ -247,9 +237,9 @@ int main(int argc, char *argv[])
                 fclose(tfp);
                 return 1;
             }
-            if (tstatus_3 == INCORRECT_INPUT || tstatus_3 == VALUE_TOO_BIG || tstatus_3 == EMPTY_LINE)
+            if (tstatus_3 == EMPTY_LINE)
             {
-                printf("В файле %s содержится неправильная числовая последовательность\n", name);
+                printf("В файле %s нет слов\n", name);
                 clear_queue(&test_queue);
                 fclose(tfp);
                 return 1;
