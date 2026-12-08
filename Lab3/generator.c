@@ -9,16 +9,20 @@ int main()
     for (int i = 0; i < (sizeof test_sizes / sizeof test_sizes[0]); i++)
     {
         FILE *fp;
-        char name[32];
-        snprintf(name, sizeof name, "tests/test_%d.txt", test_sizes[i]);
+        char name[64];
+        snprintf(name, sizeof name, "tests/custom_comparison_test_%d.txt", test_sizes[i]);
         if ((fp = fopen(name, "w")) == NULL)
         {
             return 1;
         }
+        int max_length = test_sizes[i] / 500;
         for (int j = 0; j < test_sizes[i]; j++)
         {
-            double x = (double)rand() / RAND_MAX * 2000 - 1000;
-            fprintf(fp, "%.15g", x);
+            int length = rand() % max_length + 1;
+            for (int k = 0; k < length; k++)
+            {
+                putc('a' + rand() % 26, fp);
+            }
             if (j < (test_sizes[i] - 1))
             {
                 putc(' ', fp);
