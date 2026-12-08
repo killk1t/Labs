@@ -7,3 +7,6 @@ test.c
 Lab3/main.txt
 lab1
 Lab3/gen
+Lab3/results.txt
+Lab3/test_results
+.DS_Store
