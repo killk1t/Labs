@@ -2,7 +2,7 @@
 #define QUEUE_H
 struct Node 
 {
-    double value;
+    char *text;
     struct Node *pointer;
 };
 
@@ -13,9 +13,8 @@ struct Queue
     int size;
 };
 
-int enqueue(struct Queue *queue, double value);
-int dequeue(struct Queue *queue, double *value);
+int enqueue(struct Queue *queue, char *text);
+int dequeue(struct Queue *queue, char **text);
 int clear_queue(struct Queue *queue);
-int find_element(struct Queue *queue, int number, double *value);
-int change_element(struct Queue *queue, int number, double new_value);
+int find_element(struct Queue *queue, int number, char **text);
 #endif 
