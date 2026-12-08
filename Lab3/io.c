@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
-#include <math.h>
 #include "io.h"
 #include "queue.h"
 
@@ -58,47 +57,36 @@ int read_line (char **line, FILE *fp)
 
 int save_row (char *pointer, struct Queue *queue)
 {
-    int i = 0, counter = 0, j = 0;
-    while (pointer[j] != '\0')
-    {
-        if(pointer[j] == ',')
-        {
-            pointer[j] = '.';
-        }
-        j++;
-    }
+    int i = 0, counter = 0;
     while (pointer[i] != '\0')
     {
-        char *end;
         if (isspace((unsigned char)pointer[i]))
         {
             i++;
             continue;
         }
-        double value = strtod(pointer + i, &end);
-        if (end == pointer + i)
+        int j = i;
+        while (pointer[j] != '\0' && !isspace((unsigned char)pointer[j]))
+        {
+            j++;
+        }
+        int word_length = j - i;
+        char *word;
+        word = malloc(word_length + 1);
+        if (word == NULL)
         {
             clear_queue(queue);
-            return INCORRECT_INPUT;
+            return NOT_ENOUGH_MEMORY;
         }
-        if (isnan(value) || isinf(value))
-        {
-            clear_queue(queue);
-            return VALUE_TOO_BIG;
-        }
-        if (*end != '\0' && !isspace((unsigned char)*end))
-        {
-            clear_queue(queue);
-            return INCORRECT_INPUT;
-        }
-        if(enqueue(queue, value))
+        memcpy(word, pointer + i, word_length);
+        word[word_length] = '\0';
+        if(enqueue(queue, word))
         {
             clear_queue(queue);
             return NOT_ENOUGH_MEMORY;
         }
         counter += 1;
-        i = end - pointer;
-        
+        i = j;
     }
     if (counter == 0)
     {
@@ -106,16 +94,16 @@ int save_row (char *pointer, struct Queue *queue)
     }
     return 0;
 }
-//функция, которая проверяет каждый элемент этой строки и если он нас устраивает записывает его
+
 
 int add_queue_to_file(FILE *fp, struct Queue *queue)
 {
     for (int i = 0; i < queue->size; i++)
     {
-        double value;
-        dequeue(queue, &value);
-        fprintf(fp, "%.15g", value);
-        if(enqueue(queue, value))
+        char *word;
+        dequeue(queue, &word);
+        fprintf(fp, "%s", word);
+        if(enqueue(queue, word))
         {
             return NOT_ENOUGH_MEMORY;
         }

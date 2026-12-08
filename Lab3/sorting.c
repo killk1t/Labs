@@ -1,32 +1,56 @@
 #include <stdlib.h>
-#include <float.h>
+#include <string.h>
 #include "queue.h"
 #include "io.h"
 #include "sorting.h"
 
 
+int custom_comparison (char *word_1, char *word_2)
+{
+    size_t length_1 = strlen(word_1);
+    size_t length_2 = strlen(word_2);
+    if (length_1 < length_2)
+    {
+        return -1;
+    }
+    else if (length_1 == length_2)
+    {
+        return 0;
+    }
+    else
+    {
+        return 1;
+    }
+}
+
+
 int straight_selection_sorting (struct Queue *queue)
 {
     struct Queue sorted = {0};
-    double value;
+    char *word;
     while (queue->size != 0)
     {
-        double min = DBL_MAX;
+        char *min = queue->head->text;
         for (int i = 0; i < queue->size; i++)
         {
-            dequeue(queue, &value);
-            if (value < min)
+            dequeue(queue, &word);
+            if (custom_comparison(word, min) == -1)
             {
-                min = value;
+                min = word;
             }
-            enqueue(queue, value);
-        }
-        for (int j = 0; j < queue->size; j++)
-        {
-            dequeue(queue, &value);
-            if (value == min)
+            if (enqueue(queue, word))
             {
-                if (enqueue(&sorted, value))
+                clear_queue(&sorted);
+                return NOT_ENOUGH_MEMORY;
+            }
+        }
+        int count = queue->size;
+        for (int j = 0; j < count; j++)
+        {
+            dequeue(queue, &word);
+            if (custom_comparison(word, min) == 0)
+            {
+                if (enqueue(&sorted, word))
                 {
                     clear_queue(&sorted);
                     return NOT_ENOUGH_MEMORY;
@@ -34,7 +58,7 @@ int straight_selection_sorting (struct Queue *queue)
             }
             else
             {
-                if (enqueue(queue, value))
+                if (enqueue(queue, word))
                 {
                     clear_queue(&sorted);
                     return NOT_ENOUGH_MEMORY;
@@ -61,7 +85,7 @@ int quick_sorting (struct Queue *queue)
     {
         return 0;
     }
-    double pivot, value;
+    char *pivot, *word;
     struct Queue smaller = {0};
     struct Queue greater = {0};
     struct Queue equal = {0};
@@ -71,18 +95,19 @@ int quick_sorting (struct Queue *queue)
     }
     while (queue->size != 0)
     {
-        dequeue(queue, &value);
-        if (value < pivot)
+        dequeue(queue, &word);
+        int comparison_result = custom_comparison(word, pivot);
+        if (comparison_result == -1)
         {
-            if (enqueue(&smaller, value))
+            if (enqueue(&smaller, word))
             {
                 clear_queues(&smaller, &equal, &greater);
                 return NOT_ENOUGH_MEMORY;
             }
         }
-        else if (value == pivot)
+        else if (comparison_result == 0)
         {
-            if (enqueue(&equal, value))
+            if (enqueue(&equal, word))
             {
                 clear_queues(&smaller, &equal, &greater);
                 return NOT_ENOUGH_MEMORY;
@@ -90,7 +115,7 @@ int quick_sorting (struct Queue *queue)
         }
         else
         {
-            if (enqueue(&greater, value))
+            if (enqueue(&greater, word))
             {
                 clear_queues(&smaller, &equal, &greater);
                 return NOT_ENOUGH_MEMORY;
@@ -109,8 +134,8 @@ int quick_sorting (struct Queue *queue)
     }
     while (smaller.size != 0)
     {
-        dequeue(&smaller, &value);
-        if (enqueue(queue, value))
+        dequeue(&smaller, &word);
+        if (enqueue(queue, word))
         {
             clear_queues(&smaller, &equal, &greater);
             return NOT_ENOUGH_MEMORY;
@@ -118,8 +143,8 @@ int quick_sorting (struct Queue *queue)
     }
     while (equal.size != 0)
     {
-        dequeue(&equal, &value);
-        if (enqueue(queue, value))
+        dequeue(&equal, &word);
+        if (enqueue(queue, word))
         {
             clear_queues(&smaller, &equal, &greater);
             return NOT_ENOUGH_MEMORY;
@@ -127,8 +152,8 @@ int quick_sorting (struct Queue *queue)
     }
     while (greater.size != 0)
     {
-        dequeue(&greater, &value);
-        if (enqueue(queue, value))
+        dequeue(&greater, &word);
+        if (enqueue(queue, word))
         {
             clear_queues(&smaller, &equal, &greater);
             return NOT_ENOUGH_MEMORY;
