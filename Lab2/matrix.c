@@ -41,6 +41,12 @@ int multiplier_check(struct Matrix *matrix1, struct Matrix *matrix2)
     return 0;
 }
 
+int square_check(struct Matrix *matrix)
+{
+    if (matrix->rows != matrix->columns) return MATRIX_NOT_SQUARE;
+    return 0;
+}
+
 int add_matrices (struct Matrix *matrix1, struct Matrix *matrix2, struct Matrix *result)
 {
     if (matrix_check(matrix1) == MATRIX_NOT_ENTERED) return MATRIX_1_NOT_ENTERED;
@@ -242,9 +248,4 @@ int matrix_exponentiation (struct Matrix *matrix, int power, struct Matrix *resu
     *result = temporary;
     return 0;
 }
-/*
-3x2
-[1][2]
-[3][4]row*colu
-[5][6]
-*/
+

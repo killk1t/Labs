@@ -12,6 +12,7 @@ int read_int(int min, int max, int *res);
 int read_size(int *rows, int *columns);
 int fill_manual(struct Matrix *matrix, char name);
 int fill_random(struct Matrix *matrix);
+void fill_example(struct Matrix *matrix, char name);
 int fill_matrix(struct Matrix *matrix, char name);
 void print_menu(void);
 void print_error(int status);

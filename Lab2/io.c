@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <ctype.h>
+#include <math.h>
 #include "matrix.h"
 #include "io.h"
 
@@ -32,8 +34,6 @@ int read_int(int min, int max, int *res)
     char line[MAX_LINE];
     while (1)
     {
-        int number = 0;
-        int pos = 0;
         int status = read_line(line, MAX_LINE);
         if (status == END_OF_INPUT) return END_OF_INPUT;
         if (status == INPUT_TOO_LONG)
@@ -41,12 +41,27 @@ int read_int(int min, int max, int *res)
             printf("Ошибка: Введённая строка слишком длинная для обработки. Введите строку до %d символов включительно\n", MAX_LINE - 1);
             continue;
         }
-        if (sscanf(line, " %9d %n", &number, &pos) != 1)
+        int i = 0;
+        while (line[i] != '\0')
+        {
+            if (line[i] == ',')
+            {
+                line[i] = '.';
+            }
+            i++;
+        }
+        char *end;
+        double number = strtod(line, &end);
+        if (end == line)
         {
             printf("Ошибка: Введите целое число\n");
             continue;
         }
-        if (line[pos] != '\0')
+        while (isspace((unsigned char)*end))
+        {
+            end++;
+        }
+        if (*end != '\0' || floor(number) != number)
         {
             printf("Ошибка: Введите одно целое число от %d до %d\n", min, max);
             continue;
@@ -56,7 +71,7 @@ int read_int(int min, int max, int *res)
             printf("Ошибка: Введённое число должно быть в диапазоне от %d до %d\n", min, max);
             continue;
         }
-        *res = number;
+        *res = (int)number;
         return 0;
     }
 }
@@ -114,19 +129,34 @@ int fill_random(struct Matrix *matrix)
 }
 
 
+void fill_example(struct Matrix *matrix, char name)
+{
+    struct Matrix example_a = {{1, 2, 3, 4}, 2, 2};
+    struct Matrix example_b = {{1, 1, 0, 1}, 2, 2};
+    if (name == 'A') *matrix = example_a;
+    else *matrix = example_b;
+}
+
+
 int fill_matrix(struct Matrix *matrix, char name)
 {
     int mode;
-    printf("Выберите режим заполнения матрицы %c (1 - вручную, 2 - рандомными числами):\n", name);
-    if (read_int(1, 2, &mode) == END_OF_INPUT) return END_OF_INPUT;
+    printf("Выберите режим заполнения матрицы %c (1 - вручную, 2 - рандомными числами, 3 - готовый пример):\n", name);
+    if (read_int(1, 3, &mode) == END_OF_INPUT) return END_OF_INPUT;
     if (mode == 1)
     {
         if (fill_manual(matrix, name) == END_OF_INPUT) return END_OF_INPUT;
     }
-    else 
+    else if(mode == 2)
     {
         if (fill_random(matrix) == END_OF_INPUT) return END_OF_INPUT;
     }
+    else
+    {
+        fill_example(matrix, name);
+    }
+    printf("Матрица %c:\n", name);
+    print_matrix(matrix);
     return 0;
 }
 

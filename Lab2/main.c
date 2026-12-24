@@ -159,6 +159,15 @@ int main(void)
                     printf("Окончание ввода: Работа программы завершена.\n");
                     return 0;
                 }
+                struct Matrix *chosen = &a;
+                if (which == 2) chosen = &b;
+                status = matrix_check(chosen);
+                if (status == 0) status = square_check(chosen);
+                if (status != 0)
+                {
+                    print_error(status);
+                    break;
+                }
                 printf("Введите степень, в которую вы хотите возвести матрицу (от 0 до %d)\n", MAX_POWER);
                 if (read_int(0, MAX_POWER, &power) == END_OF_INPUT)
                 {
