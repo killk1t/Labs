@@ -161,6 +161,14 @@ int fill_matrix(struct Matrix *matrix, char name)
 }
 
 
+int ensure_matrix(struct Matrix *matrix, char name)
+{
+    if (matrix_check(matrix) == 0) return 0;
+    printf("Матрица %c ещё не введена\n", name);
+    return fill_matrix(matrix, name);
+}
+
+
 int max_width(struct Matrix *smatrix)
 {
     int longest_value = 0;

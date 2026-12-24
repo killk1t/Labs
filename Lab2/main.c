@@ -25,6 +25,14 @@ int main(void)
             printf("Работа программы завершена.\n");
             return 0;
         }
+        if (choice >= 4 && choice <= 6)
+        {
+            if (ensure_matrix(&a, 'A') == END_OF_INPUT || ensure_matrix(&b, 'B') == END_OF_INPUT)
+            {
+                printf("Окончание ввода: Работа программы завершена.\n");
+                return 0;
+            }
+        }
         switch(choice)
         {
             case 1:
@@ -121,6 +129,18 @@ int main(void)
                     printf("Окончание ввода: Работа программы завершена.\n");
                     return 0;
                 }
+                struct Matrix *chosen = &a;
+                char name = 'A';
+                if (which == 2)
+                {
+                    chosen = &b;
+                    name = 'B';
+                }
+                if (ensure_matrix(chosen, name) == END_OF_INPUT)
+                {
+                    printf("Окончание ввода: Работа программы завершена.\n");
+                    return 0;
+                }
                 if (which == 1)
                 {
                     status = transpose_matrix(&a, &result);
@@ -160,7 +180,17 @@ int main(void)
                     return 0;
                 }
                 struct Matrix *chosen = &a;
-                if (which == 2) chosen = &b;
+                char name = 'A';
+                if (which == 2)
+                {
+                    chosen = &b;
+                    name = 'B';
+                }
+                if (ensure_matrix(chosen, name) == END_OF_INPUT)
+                {
+                    printf("Окончание ввода: Работа программы завершена.\n");
+                    return 0;
+                }
                 status = matrix_check(chosen);
                 if (status == 0) status = square_check(chosen);
                 if (status != 0)
@@ -208,6 +238,18 @@ int main(void)
                 int which, status;
                 printf("Выберите матрицу, у которой вы хотите найти определитель:\n");
                 if (choose_matrix(&which) == END_OF_INPUT)
+                {
+                    printf("Окончание ввода: Работа программы завершена.\n");
+                    return 0;
+                }
+                struct Matrix *chosen = &a;
+                char name = 'A';
+                if (which == 2)
+                {
+                    chosen = &b;
+                    name = 'B';
+                }
+                if (ensure_matrix(chosen, name) == END_OF_INPUT)
                 {
                     printf("Окончание ввода: Работа программы завершена.\n");
                     return 0;
