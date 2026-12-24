@@ -1,9 +1,18 @@
 #include <stdio.h>
 #include <math.h>
-//#include <limits.h>
+#include <limits.h>
+#include <stdlib.h>
+#include <ctype.h>
+#include <string.h>
 #define MIN_NUMBER_NUMBER 1 //При первом режиме работы пользователь должен ввести номер числа больше данного, так как нумерация чисел начинается с 1
 #define MIN_NUMBER 2 //При втором режиме работы пользователь должен ввести число больше данного, так как иначе простых чисел до введённого числа нет
 #define MIN_PRIME_NUMBER 1 //При третьем режиме работы пользователь должен ввести число большее данного, так как по определению простое число больше 1
+#define INPUT_TOO_LONG 3
+#define END_OF_INPUT 5
+#define NUMBER_TOO_BIG 6
+#define MAX_LINE 64
+
+
 int is_prime (int n)
 {
     for (int i = 2; i<=sqrt(n); i++)
@@ -13,28 +22,65 @@ int is_prime (int n)
     return 1;
 }
 
+
 void flush (void)
 {
     int ch;
     while ((ch = getchar()) != EOF && ch != '\n');
 }
 
-int read_only_one_int (int *value)
+
+int read_line (char buf[], int size)
 {
-    if (scanf("%d", value) != 1)
+    if (fgets(buf, size, stdin) == NULL)
     {
-        flush();
+        return END_OF_INPUT;
+    }
+    int len = strlen(buf);
+    if (len > 0 && buf[len-1] == '\n')
+    {
         return 0;
     }
-    int checker;
-    while ((checker = getchar()) == ' ' || checker == '\t');
-    if (checker == '\n') return 1;
-    if (checker != EOF) 
+    int ch, extra_text = 0;
+    while((ch = getchar()) != '\n' && ch != EOF)
     {
-        flush();
+        if (ch != '\t' && ch != ' ') extra_text = 1;
     }
-    return -1;
+    if (extra_text == 1) return INPUT_TOO_LONG;
+    return 0;
 }
+
+
+int read_only_one_int (int *value)
+{
+    char line[MAX_LINE];
+    int status = read_line(line, MAX_LINE);
+    if (status == END_OF_INPUT) return 0;
+    if (status == INPUT_TOO_LONG) return -1;
+    int i = 0;
+    while (line[i] != '\0')
+    {
+        if(line[i] == ',')
+        {
+            line[i] = '.';
+        }
+        i++;
+    }
+    char *end;
+    double number = strtod(line, &end);
+    if (line == end) return 0;
+    while (*end != '\0')
+    {
+        if (!isspace((unsigned char)*end)) return -1;
+        end++;
+    }
+    if (floor(number) != number) return -1;
+    if (number < INT_MIN || number > INT_MAX) return NUMBER_TOO_BIG;
+    *value = (int)number;
+    return 1;
+}
+
+
 int main()
 {
     
@@ -90,6 +136,11 @@ int main()
                         "так как вы ввели не одно число или число с плавающей запятой.\n");
                         printf("Попробуйте ещё раз\n");
                     }
+                    else if(status == NUMBER_TOO_BIG)
+                    {
+                        printf("Число вне допустимого диапазона."
+                        " Попробуйте снова с меньшим числом\n");
+                    }
                     else
                     {
                         printf("Введённый номер простого числа некорректен. "
@@ -129,6 +180,11 @@ int main()
                         "так как вы ввели не одно число или число с плавающей запятой.\n");
                         printf("Попробуйте ещё раз\n");
                     }
+                    else if(status == NUMBER_TOO_BIG)
+                    {
+                        printf("Число вне допустимого диапазона."
+                        " Попробуйте снова с меньшим числом\n");
+                    }
                     else
                     {
                         printf("Введённое вами число некорректно. "
@@ -164,6 +220,11 @@ int main()
                         printf("Ваш ввод некорректен, "
                         "так как вы ввели не одно число или число с плавающей запятой.\n");
                         printf("Попробуйте ещё раз\n");
+                    }
+                    else if(status == NUMBER_TOO_BIG)
+                    {
+                        printf("Число вне допустимого диапазона."
+                        " Попробуйте снова с меньшим числом\n");
                     }
                     else 
                     {
@@ -201,24 +262,3 @@ int main()
     }
     return 0;
 }
-/*
-int d = is_prime(13);
-printf("%d", d);
-
-int i = 1;
-while (i != 10)
-{
-    if (is_prime(i)==1)
-    {
-    printf("URA");
-    }
-    i++;
-}
-
-else if (scan1 == 2)
-{
-    printf("Вы ввели более одного числа. Введите только одно число.\n");
-    printf("Попробуйте ещё раз\n");
-    flush();
-}
-*/
